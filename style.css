@@ -1,0 +1,195 @@
+/* =========================================================
+   1. التنسيقات العامة وإعادة الضبط (Global Reset)
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at center, #1e293b, #0f172a 70%);
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+}
+
+/* =========================================================
+   2. الهيدر ومحرك البحث (Header & Search Box)
+   ========================================================= */
+header h1 {
+    font-size: 2.5rem;
+    color: #38bdf8;
+    margin-bottom: 8px;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+
+header p {
+    color: #94a3b8;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.search-box {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 16px 50px 16px 20px;
+    border-radius: 30px;
+    border: 2px solid #38bdf8;
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.search-box input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+}
+
+.search-box i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #38bdf8;
+    font-size: 1.2rem;
+}
+
+/* =========================================================
+   3. شبكة عرض الكروت (Apps Grid)
+   ========================================================= */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+/* =========================================================
+   4. التصميم الأساسي للكارت (Base Card)
+   ========================================================= */
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 25px 15px;
+    text-decoration: none;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+}
+
+.card i {
+    font-size: 2.8rem;
+    transition: transform 0.3s ease;
+}
+
+.card span {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* لون افتراضي عند الـ Hover لأي تطبيق ليس له لون خاص */
+.card:hover {
+    transform: translateY(-8px);
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.card:hover i {
+    transform: scale(1.1);
+}
+
+.no-result {
+    grid-column: 1 / -1;
+    color: #94a3b8;
+    font-size: 1.2rem;
+    padding: 40px;
+}
+
+/* =========================================================
+   5. ألوان التحويم الرسمية لجميع البرامج (Custom Hover Colors)
+   ========================================================= */
+
+/* --- وسائل التواصل الاجتماعي والمراسلة --- */
+.card.whatsapp:hover { background: #25d366; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5); }
+.card.facebook:hover { background: #1877f2; box-shadow: 0 10px 25px rgba(24, 119, 242, 0.5); }
+.card.instagram:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); box-shadow: 0 10px 25px rgba(220, 39, 67, 0.5); }
+.card.telegram:hover { background: #24a1de; box-shadow: 0 10px 25px rgba(36, 161, 222, 0.5); }
+.card.x-twitter:hover { background: #000000; border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2); }
+.card.snapchat:hover { background: #fffc00; box-shadow: 0 10px 25px rgba(255, 252, 0, 0.5); }
+.card.snapchat:hover i, .card.snapchat:hover span { color: #000000; }
+.card.tiktok:hover { background: #000000; border: 1px solid #ff0050; box-shadow: 0 10px 25px rgba(255, 0, 80, 0.4); }
+.card.pinterest:hover { background: #e60023; box-shadow: 0 10px 25px rgba(230, 0, 35, 0.5); }
+.card.reddit:hover { background: #ff4500; box-shadow: 0 10px 25px rgba(255, 69, 0, 0.5); }
+.card.discord:hover { background: #5865f2; box-shadow: 0 10px 25px rgba(88, 101, 242, 0.5); }
+.card.linkedin:hover { background: #0a66c2; box-shadow: 0 10px 25px rgba(10, 102, 194, 0.5); }
+.card.tumblr:hover { background: #35465c; box-shadow: 0 10px 25px rgba(53, 70, 92, 0.5); }
+.card.slack:hover { background: #4a154b; box-shadow: 0 10px 25px rgba(74, 21, 75, 0.5); }
+.card.skype:hover { background: #00aff0; box-shadow: 0 10px 25px rgba(0, 175, 240, 0.5); }
+
+/* --- الفيديو والموسيقى والترفيه --- */
+.card.youtube:hover { background: #ff0000; box-shadow: 0 10px 25px rgba(255, 0, 0, 0.5); }
+.card.netflix:hover { background: #e50914; box-shadow: 0 10px 25px rgba(229, 9, 20, 0.5); }
+.card.shahid:hover { background: linear-gradient(135deg, #00b4db, #0083b0); box-shadow: 0 10px 25px rgba(0, 180, 219, 0.5); }
+.card.spotify:hover { background: #1ed760; box-shadow: 0 10px 25px rgba(30, 215, 96, 0.5); }
+.card.soundcloud:hover { background: #ff5500; box-shadow: 0 10px 25px rgba(255, 85, 0, 0.5); }
+.card.anghami:hover { background: #7b1fa2; box-shadow: 0 10px 25px rgba(123, 31, 162, 0.5); }
+.card.twitch:hover { background: #9146ff; box-shadow: 0 10px 25px rgba(145, 70, 255, 0.5); }
+.card.disney:hover { background: #113ccf; box-shadow: 0 10px 25px rgba(17, 60, 207, 0.5); }
+.card.osn:hover { background: #e61c24; box-shadow: 0 10px 25px rgba(230, 28, 36, 0.5); }
+
+/* --- التسوق والشراء --- */
+.card.amazon:hover { background: #ff9900; box-shadow: 0 10px 25px rgba(255, 153, 0, 0.5); }
+.card.amazon:hover i, .card.amazon:hover span { color: #000000; }
+.card.jumia:hover { background: #f68b1e; box-shadow: 0 10px 25px rgba(246, 139, 30, 0.5); }
+.card.noon:hover { background: #feee00; box-shadow: 0 10px 25px rgba(254, 238, 0, 0.5); }
+.card.noon:hover i, .card.noon:hover span { color: #000000; }
+.card.aliexpress:hover { background: #ff4747; box-shadow: 0 10px 25px rgba(255, 71, 71, 0.5); }
+.card.ebay:hover { background: #e53238; box-shadow: 0 10px 25px rgba(229, 50, 56, 0.5); }
+.card.shein:hover { background: #000000; border: 1px solid #ffffff; box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2); }
+.card.olx:hover { background: #23e5bf; box-shadow: 0 10px 25px rgba(35, 229, 191, 0.5); }
+.card.olx:hover i, .card.olx:hover span { color: #000000; }
+
+/* --- الأدوات والذكاء الاصطناعي والخدمات --- */
+.card.google:hover { background: #ffffff; box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3); }
+.card.google:hover i, .card.google:hover span { color: #000000; }
+.card.chatgpt:hover { background: #10a37f; box-shadow: 0 10px 25px rgba(16, 163, 127, 0.5); }
+.card.gmail:hover { background: #ea4335; box-shadow: 0 10px 25px rgba(234, 67, 53, 0.5); }
+.card.drive:hover { background: #0f9d58; box-shadow: 0 10px 25px rgba(15, 157, 88, 0.5); }
+.card.canva:hover { background: #00c4cc; box-shadow: 0 10px 25px rgba(0, 196, 204, 0.5); }
+.card.microsoft:hover { background: #00a4ef; box-shadow: 0 10px 25px rgba(0, 164, 239, 0.5); }
+.card.uber:hover { background: #000000; border: 1px solid #ffffff; box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2); }
+.card.careem:hover { background: #47a23e; box-shadow: 0 10px 25px rgba(71, 162, 62, 0.5); }
+.card.wikipedia:hover { background: #ffffff; box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3); }
+.card.wikipedia:hover i, .card.wikipedia:hover span { color: #000000; }
+.card.ekb:hover { background: #d97706; box-shadow: 0 10px 25px rgba(217, 119, 6, 0.5); }
+
+/* --- الألعاب --- */
+.card.steam:hover { background: #171a21; border: 1px solid #66c0f4; box-shadow: 0 10px 25px rgba(102, 192, 244, 0.4); }
+.card.epic:hover { background: #313131; box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2); }
+.card.roblox:hover { background: #000000; border: 1px solid #e2231a; box-shadow: 0 10px 25px rgba(226, 35, 26, 0.5); }
+.card.poki:hover { background: #ff007f; box-shadow: 0 10px 25px rgba(255, 0, 127, 0.5); }
